@@ -37,8 +37,8 @@ The framework replaces this with:
 
 | Scope | Repos | Release Downloads | Clones (14d / Tracked) | Views (14d / Tracked) | Commits |
 |---|---:|---:|---:|---:|---:|
-| Public | 17 | 796 | 1,603 / 1,721 | 126 / 148 | 1,913 |
-| All (public + 67 private) | 84 | 1,047 | 2,520 / n/a | 149 / n/a | 3,291 |
+| Public | 17 | 828 | 1,603 / 1,721 | 126 / 148 | 1,931 |
+| All (public + 68 private) | 85 | 1,086 | 2,520 / n/a | 149 / n/a | 3,393 |
 
 ### Top Public Projects
 
@@ -46,15 +46,15 @@ The framework replaces this with:
 |---|---:|---:|---:|
 | [SystemMonitor](https://github.com/dparksports/SystemMonitor) | 381 | 36 / 38 | 0 / 0 |
 | [zai-chat-recovery](https://github.com/dparksports/zai-chat-recovery) | 145 | 239 / 243 | 37 / 40 |
+| [security-robot-mac](https://github.com/dparksports/security-robot-mac) | 64 | 259 / 259 | 19 / 19 |
 | [emoji-wifi](https://github.com/dparksports/emoji-wifi) | 63 | 132 / 132 | 10 / 10 |
 | [turboscribe](https://github.com/dparksports/turboscribe) | 59 | 48 / 50 | 4 / 8 |
 | [autocommand-ii-archive](https://github.com/dparksports/autocommand-ii-archive) | 37 | 25 / 35 | 2 / 2 |
 | [shields-up](https://github.com/dparksports/shields-up) | 36 | 71 / 78 | 3 / 3 |
-| [security-robot-mac](https://github.com/dparksports/security-robot-mac) | 32 | 259 / 259 | 19 / 19 |
 | [autocommand-forge](https://github.com/dparksports/autocommand-forge) | 32 | 5 / 5 | 0 / 0 |
 | [myfirewall-windows](https://github.com/dparksports/myfirewall-windows) | 6 | 41 / 51 | 0 / 1 |
 | [fastmark](https://github.com/dparksports/fastmark) | 5 | 45 / 49 | 2 / 9 |
-| _67 private repositories (aggregate)_ | 43 | 917 / n/a | 23 / n/a |
+| _68 private repositories (aggregate)_ | 50 | 917 / n/a | 23 / n/a |
 
 <sub>Auto-updated weekly · Traffic tracked since 2026-11-28 · Private repositories appear only as totals · Last updated: 2026-12-21 UTC</sub>
 <!-- GITHUB-STATS:END -->
