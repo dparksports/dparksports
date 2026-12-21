@@ -7,6 +7,11 @@ profile repository.
 
 Persists daily clone/view buckets to a public-only SQLite database so cumulative
 tracked totals grow beyond GitHub's rolling 14-day traffic window.
+
+With --include-private-totals, a second pass fetches every owned repository and adds
+an all-repository summary row. That pass writes only to a temporary directory, so
+private repository names and per-repository traffic are never stored or displayed;
+private repositories appear solely as aggregate counts.
 """
 
 from __future__ import annotations
@@ -44,12 +49,17 @@ def render_stats_block(
     *,
     top_n: int = 10,
     exclude_repos: set[str] | None = None,
+    all_snapshot: dict[str, Any] | None = None,
 ) -> str:
     totals = snapshot["totals"]
     repos = snapshot["repositories"]
     login = snapshot["account"]["login"]
     captured_date = snapshot["captured_at"][:10]
     tracking_since = totals.get("tracking_since") or captured_date
+    all_totals = (all_snapshot or {}).get("totals")
+    private_repos = [
+        r for r in (all_snapshot or {}).get("repositories", []) if r["is_private"]
+    ]
 
     excluded = {r.lower() for r in (exclude_repos or set())}
     excluded.add(f"{login}/{login}".lower())
@@ -76,20 +86,36 @@ def render_stats_block(
         )
     )
 
-    lines = [
-        START_MARKER,
-        "## Open-Source Activity",
-        "",
-        "| Public Repos | Release Downloads | Clones (14d / Tracked) | Views (14d / Tracked) | Commits |",
-        "|---:|---:|---:|---:|---:|",
-        (
-            f"| {fmt_int(totals['public_repos'])} "
-            f"| {fmt_int(totals['release_downloads'])} "
-            f"| {fmt_int(totals['clones_14d'])} / {fmt_int(totals.get('clones_tracked', totals['clones_14d']))} "
-            f"| {fmt_int(totals['views_14d'])} / {fmt_int(totals.get('views_tracked', totals['views_14d']))} "
-            f"| {fmt_int(totals['commits_total'])} |"
-        ),
+    public_cells = [
+        fmt_int(totals["public_repos"]),
+        fmt_int(totals["release_downloads"]),
+        f"{fmt_int(totals['clones_14d'])} / {fmt_int(totals.get('clones_tracked', totals['clones_14d']))}",
+        f"{fmt_int(totals['views_14d'])} / {fmt_int(totals.get('views_tracked', totals['views_14d']))}",
+        fmt_int(totals["commits_total"]),
     ]
+
+    if all_totals:
+        # Private repositories have no persisted history (it is never stored), so the
+        # all-repository row carries the native 14-day figures only.
+        header = "| Scope | Repos | Release Downloads | Clones (14d / Tracked) | Views (14d / Tracked) | Commits |"
+        alignment = "|---|---:|---:|---:|---:|---:|"
+        rows = [
+            "| Public | " + " | ".join(public_cells) + " |",
+            (
+                f"| All (public + {fmt_int(len(private_repos))} private) "
+                f"| {fmt_int(all_totals['repos_total'])} "
+                f"| {fmt_int(all_totals['release_downloads'])} "
+                f"| {fmt_int(all_totals['clones_14d'])} / n/a "
+                f"| {fmt_int(all_totals['views_14d'])} / n/a "
+                f"| {fmt_int(all_totals['commits_total'])} |"
+            ),
+        ]
+    else:
+        header = "| Public Repos | Release Downloads | Clones (14d / Tracked) | Views (14d / Tracked) | Commits |"
+        alignment = "|---:|---:|---:|---:|---:|"
+        rows = ["| " + " | ".join(public_cells) + " |"]
+
+    lines = [START_MARKER, "## Open-Source Activity", "", header, alignment, *rows]
 
     if project_repos and top_n > 0:
         lines.extend(
@@ -111,11 +137,22 @@ def render_stats_block(
             lines.append(
                 f"| [{short_name}]({url}) | {fmt_int(r['release_downloads'])} | {c14} / {ctrk} | {v14} / {vtrk} |"
             )
+        if private_repos:
+            lines.append(
+                f"| _{len(private_repos)} private repositories (aggregate)_ "
+                f"| {fmt_int(sum(r['release_downloads'] for r in private_repos))} "
+                f"| {fmt_int(sum(r['clones_14d'] for r in private_repos))} / n/a "
+                f"| {fmt_int(sum(r['views_14d'] for r in private_repos))} / n/a |"
+            )
 
     lines.extend(
         [
             "",
-            f"<sub>Auto-updated weekly · Traffic tracked since {tracking_since} · Last updated: {captured_date} UTC</sub>",
+            (
+                f"<sub>Auto-updated weekly · Traffic tracked since {tracking_since} · "
+                + ("Private repositories appear only as totals · " if all_totals else "")
+                + f"Last updated: {captured_date} UTC</sub>"
+            ),
             END_MARKER,
         ]
     )
@@ -217,6 +254,15 @@ def main() -> None:
         action="store_true",
         help="Preview changes and diff without modifying README.md or the persistent SQLite DB.",
     )
+    parser.add_argument(
+        "--include-private-totals",
+        action="store_true",
+        help=(
+            "Also fetch every owned repository (public and private) and add an "
+            "all-repository summary row plus one aggregate private row. Private "
+            "repositories are never stored or named."
+        ),
+    )
     args = parser.parse_args()
 
     if not args.readme.exists():
@@ -249,6 +295,21 @@ def main() -> None:
         )
         print(f"Updated public-only SQLite database: {db_path}", file=sys.stderr)
 
+    all_snapshot: dict[str, Any] | None = None
+    if args.include_private_totals:
+        # Second pass over every owned repository. It writes only to a temporary
+        # directory, so private repository names never reach this repository or the
+        # public-only database; the README receives aggregate counts only.
+        with tempfile.TemporaryDirectory(prefix="gh-profile-stats-all-") as all_tmp:
+            all_snapshot, _ = stats_mod.collect_stats(
+                token=token,
+                public_only=False,
+                out_dir=Path(all_tmp),
+                db_name=args.db_name,
+                workers=args.workers,
+                write_json_csv=False,
+            )
+
     # Extra defense-in-depth verification before touching a public profile README.
     private_leaks = [r["repo"] for r in snapshot["repositories"] if r.get("is_private")]
     if private_leaks:
@@ -258,6 +319,7 @@ def main() -> None:
         snapshot,
         top_n=args.top,
         exclude_repos=set(args.exclude),
+        all_snapshot=all_snapshot,
     )
 
     original = args.readme.read_text(encoding="utf-8")

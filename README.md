@@ -35,26 +35,20 @@ The framework replaces this with:
 <!-- GITHUB-STATS:START -->
 ## Open-Source Activity
 
-| Public Repos | Release Downloads | Clones (14d / Tracked) | Views (14d / Tracked) | Commits |
-|---:|---:|---:|---:|---:|
-| 41 | 777 | 491 / 491 | 66 / 66 | 2,129 |
+| Scope | Repos | Release Downloads | Clones (14d / Tracked) | Views (14d / Tracked) | Commits |
+|---|---:|---:|---:|---:|---:|
+| Public | 2 | 208 | 527 / 577 | 42 / 48 | 880 |
+| All (public + 81 private) | 83 | 1,067 | 2,520 / n/a | 149 / n/a | 3,274 |
 
 ### Top Public Projects
 
 | Repository | Downloads | Clones (14d / Tracked) | Views (14d / Tracked) |
 |---|---:|---:|---:|
-| [SystemMonitor](https://github.com/dparksports/SystemMonitor) | 288 | 6 / 6 | 0 / 0 |
-| [turboscribe](https://github.com/dparksports/turboscribe) | 113 | 8 / 8 | 5 / 5 |
-| [zai-chat-recovery](https://github.com/dparksports/zai-chat-recovery) | 113 | 4 / 4 | 4 / 4 |
-| [autocommand](https://github.com/dparksports/autocommand) | 66 | 94 / 94 | 8 / 8 |
-| [mac-copy](https://github.com/dparksports/mac-copy) | 41 | 28 / 28 | 4 / 4 |
-| [autocommand-ii-archive](https://github.com/dparksports/autocommand-ii-archive) | 37 | 11 / 11 | 0 / 0 |
-| [shields-up](https://github.com/dparksports/shields-up) | 28 | 8 / 8 | 1 / 1 |
-| [emoji-wifi](https://github.com/dparksports/emoji-wifi) | 27 | 80 / 80 | 5 / 5 |
-| [robot-mac-marathon](https://github.com/dparksports/robot-mac-marathon) | 16 | 46 / 46 | 1 / 1 |
-| [autocommand-iii-archive](https://github.com/dparksports/autocommand-iii-archive) | 12 | 23 / 23 | 0 / 0 |
+| [autocommand](https://github.com/dparksports/autocommand) | 126 | 139 / 189 | 9 / 15 |
+| [mac-copy](https://github.com/dparksports/mac-copy) | 82 | 388 / 388 | 33 / 33 |
+| _81 private repositories (aggregate)_ | 859 | 1,993 / n/a | 107 / n/a |
 
-<sub>Auto-updated weekly · Traffic tracked since 2026-11-28 · Last updated: 2026-12-13 UTC</sub>
+<sub>Auto-updated weekly · Traffic tracked since 2026-11-28 · Private repositories appear only as totals · Last updated: 2026-12-21 UTC</sub>
 <!-- GITHUB-STATS:END -->
 
 ---

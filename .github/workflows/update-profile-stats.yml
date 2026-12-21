@@ -25,12 +25,14 @@ jobs:
         env:
           # Fine-grained PAT (All repositories -> Administration: Read, Metadata: Read)
           # or Classic PAT (`public_repo` scope) stored as repo secret STATS_GITHUB_TOKEN.
+          # The all-repository summary row needs that token to reach private repositories too.
           GITHUB_TOKEN: ${{ secrets.STATS_GITHUB_TOKEN }}
         run: |
           python3 scripts/update_profile_readme.py \
             --readme README.md \
             --out-dir stats \
-            --top 10
+            --top 10 \
+            --include-private-totals
 
       - name: Commit and push updated stats
         run: |
