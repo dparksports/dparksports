@@ -35,28 +35,30 @@ The framework replaces this with:
 <!-- GITHUB-STATS:START -->
 ## Open-Source Activity
 
-| Scope | Repos | Release Downloads | Clones (14d / Tracked) | Views (14d / Tracked) | Commits |
-|---|---:|---:|---:|---:|---:|
-| Public | 17 | 828 | 1,603 / 1,721 | 126 / 148 | 1,931 |
-| All (public + 68 private) | 85 | 1,086 | 2,520 / n/a | 149 / n/a | 3,393 |
+| Public Repos | Release Downloads | Clones (14d / Tracked) | Views (14d / Tracked) | Commits |
+|---:|---:|---:|---:|---:|
+| 57 | 1,158 | 3,472 / 3,932 | 213 / 276 | 3,124 |
 
 ### Top Public Projects
 
 | Repository | Downloads | Clones (14d / Tracked) | Views (14d / Tracked) |
 |---|---:|---:|---:|
-| [SystemMonitor](https://github.com/dparksports/SystemMonitor) | 381 | 36 / 38 | 0 / 0 |
-| [zai-chat-recovery](https://github.com/dparksports/zai-chat-recovery) | 145 | 239 / 243 | 37 / 40 |
-| [security-robot-mac](https://github.com/dparksports/security-robot-mac) | 64 | 259 / 259 | 19 / 19 |
-| [emoji-wifi](https://github.com/dparksports/emoji-wifi) | 63 | 132 / 132 | 10 / 10 |
-| [turboscribe](https://github.com/dparksports/turboscribe) | 59 | 48 / 50 | 4 / 8 |
-| [autocommand-ii-archive](https://github.com/dparksports/autocommand-ii-archive) | 37 | 25 / 35 | 2 / 2 |
-| [shields-up](https://github.com/dparksports/shields-up) | 36 | 71 / 78 | 3 / 3 |
-| [autocommand-forge](https://github.com/dparksports/autocommand-forge) | 32 | 5 / 5 | 0 / 0 |
-| [myfirewall-windows](https://github.com/dparksports/myfirewall-windows) | 6 | 41 / 51 | 0 / 1 |
-| [fastmark](https://github.com/dparksports/fastmark) | 5 | 45 / 49 | 2 / 9 |
-| _68 private repositories (aggregate)_ | 50 | 917 / n/a | 23 / n/a |
+| [SystemMonitor](https://github.com/dparksports/SystemMonitor) | 381 | 61 / 67 | 0 / 0 |
+| [zai-chat-recovery](https://github.com/dparksports/zai-chat-recovery) | 157 | 266 / 270 | 58 / 62 |
+| [autocommand](https://github.com/dparksports/autocommand) | 126 | 381 / 473 | 7 / 15 |
+| [mac-copy](https://github.com/dparksports/mac-copy) | 82 | 465 / 493 | 31 / 35 |
+| [security-robot-mac](https://github.com/dparksports/security-robot-mac) | 76 | 355 / 387 | 34 / 35 |
+| [emoji-wifi](https://github.com/dparksports/emoji-wifi) | 75 | 210 / 290 | 20 / 25 |
+| [turboscribe](https://github.com/dparksports/turboscribe) | 60 | 169 / 177 | 14 / 19 |
+| [autocommand-ii-archive](https://github.com/dparksports/autocommand-ii-archive) | 38 | 92 / 103 | 2 / 2 |
+| [shields-up](https://github.com/dparksports/shields-up) | 36 | 91 / 99 | 2 / 3 |
+| [autocommand-forge](https://github.com/dparksports/autocommand-forge) | 32 | 43 / 43 | 0 / 0 |
 
-<sub>Auto-updated weekly · Traffic tracked since 2026-11-28 · Private repositories appear only as totals · Last updated: 2026-12-21 UTC</sub>
+### Weekly Traffic Trend
+
+![Weekly clones and views across public repositories](stats/traffic_trend.svg)
+
+<sub>Auto-updated weekly · Traffic tracked since 2026-11-28 · Last updated: 2026-12-26 UTC</sub>
 <!-- GITHUB-STATS:END -->
 
 ---
