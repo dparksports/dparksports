@@ -200,6 +200,18 @@ class GitHubClient:
         body: dict[str, Any] | None = None,
         max_retries: int = 4,
     ) -> tuple[Any, dict[str, str]]:
+        data, resp_headers, _ = self.request_json_with_status(
+            url, method=method, body=body, max_retries=max_retries
+        )
+        return data, resp_headers
+
+    def request_json_with_status(
+        self,
+        url: str,
+        method: str = "GET",
+        body: dict[str, Any] | None = None,
+        max_retries: int = 4,
+    ) -> tuple[Any, dict[str, str], int]:
         data = json.dumps(body).encode("utf-8") if body is not None else None
         headers = self._headers()
         if data is not None:
@@ -211,7 +223,7 @@ class GitHubClient:
                 with urllib.request.urlopen(req, timeout=self.timeout) as resp:
                     raw = resp.read().decode("utf-8")
                     resp_headers = {k.lower(): v for k, v in resp.headers.items()}
-                    return (json.loads(raw) if raw else None), resp_headers
+                    return (json.loads(raw) if raw else None), resp_headers, resp.status
             except urllib.error.HTTPError as exc:
                 err_body = exc.read().decode("utf-8", errors="replace")
                 resp_headers = {k.lower(): v for k, v in exc.headers.items()}
@@ -273,6 +285,24 @@ class GitHubClient:
             return data, None
         except RuntimeError as exc:
             return None, str(exc)
+
+    def rest_get_stats(
+        self, path: str, max_202_retries: int = 5
+    ) -> tuple[Any | None, int | None]:
+        """GET a GitHub /stats/* endpoint, retrying on HTTP 202 while GitHub computes."""
+        url = f"{API_BASE}{path}"
+        for attempt in range(max_202_retries + 1):
+            try:
+                data, _, status = self.request_json_with_status(url)
+            except RuntimeError:
+                return None, None
+            if status == 202:
+                if attempt < max_202_retries:
+                    time.sleep(min(2.0 + attempt * 1.5, 6.0))
+                    continue
+                return None, 202
+            return data, status
+        return None, None
 
 
 def fetch_all_repos_graphql(
@@ -443,10 +473,26 @@ def fetch_repo_traffic(client: GitHubClient, full_name: str) -> dict[str, Any]:
     }
 
 
+def fetch_repo_loc_additions(client: GitHubClient, full_name: str) -> int | None:
+    """Return cumulative LOC additions for a repo from /stats/code_frequency, or None if unavailable."""
+    encoded = "/".join(urllib.parse.quote(part, safe="") for part in full_name.split("/"))
+    data, status = client.rest_get_stats(f"/repos/{encoded}/stats/code_frequency")
+    if status == 204:
+        return 0
+    if status == 200 and isinstance(data, list):
+        return sum(
+            int(week[1])
+            for week in data
+            if isinstance(week, list) and len(week) >= 2 and week[1] is not None
+        )
+    return None
+
+
 def normalize_repo(
     client: GitHubClient,
     node: dict[str, Any],
     traffic: dict[str, Any] | None,
+    loc_additions: int = 0,
 ) -> dict[str, Any]:
     releases_count, release_downloads, release_assets = extract_releases(client, node)
     default_branch = node.get("defaultBranchRef") or {}
@@ -481,6 +527,7 @@ def normalize_repo(
         "size_kb": int(node.get("diskUsage") or 0),
         "default_branch": default_branch.get("name") or "",
         "commits_total": int(commits_total),
+        "loc_additions": int(loc_additions),
         "stars": int(node.get("stargazerCount") or 0),
         "forks": int(node.get("forkCount") or 0),
         "watchers": int((node.get("watchers") or {}).get("totalCount") or 0),
@@ -519,6 +566,7 @@ def write_csv(path: Path, repos: list[dict[str, Any]]) -> None:
         "license",
         "size_kb",
         "commits_total",
+        "loc_additions",
         "stars",
         "forks",
         "watchers",
@@ -594,6 +642,8 @@ def persist_sqlite(
                 views_14d INTEGER,
                 unique_views_14d INTEGER,
                 pushed_at TEXT,
+                loc_additions INTEGER,
+                created_at TEXT,
                 PRIMARY KEY (captured_at, repo)
             );
 
@@ -627,6 +677,15 @@ def persist_sqlite(
             """
         )
 
+        # Migrate existing repo_snapshots tables that predate loc_additions / created_at.
+        existing_cols = {
+            row[1] for row in conn.execute("PRAGMA table_info(repo_snapshots)").fetchall()
+        }
+        if "loc_additions" not in existing_cols:
+            conn.execute("ALTER TABLE repo_snapshots ADD COLUMN loc_additions INTEGER")
+        if "created_at" not in existing_cols:
+            conn.execute("ALTER TABLE repo_snapshots ADD COLUMN created_at TEXT")
+
         conn.execute(
             """
             INSERT OR REPLACE INTO account_snapshots VALUES (
@@ -655,8 +714,14 @@ def persist_sqlite(
         for r in repos:
             conn.execute(
                 """
-                INSERT OR REPLACE INTO repo_snapshots VALUES (
-                    ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+                INSERT OR REPLACE INTO repo_snapshots (
+                    captured_at, repo, visibility, language, size_kb, commits_total,
+                    stars, forks, watchers, open_issues, closed_issues, open_prs,
+                    merged_prs, releases_count, release_downloads, clones_14d,
+                    unique_clones_14d, views_14d, unique_views_14d, pushed_at,
+                    loc_additions, created_at
+                ) VALUES (
+                    ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
                 )
                 """,
                 (
@@ -680,6 +745,8 @@ def persist_sqlite(
                     r["views_14d"],
                     r["unique_views_14d"],
                     r["pushed_at"],
+                    r["loc_additions"],
+                    r["created_at"],
                 ),
             )
 
@@ -818,6 +885,34 @@ def print_summary(
             print(f"  {ref['referrer']:<30} {ref['count']:>6} views ({ref['uniques']} unique sum)")
 
 
+def load_previous_loc(db_path: Path) -> dict[str, int]:
+    """Return the most recent non-null loc_additions per repo from SQLite."""
+    if not db_path.exists():
+        return {}
+    conn = sqlite3.connect(db_path)
+    try:
+        cols = {
+            row[1] for row in conn.execute("PRAGMA table_info(repo_snapshots)").fetchall()
+        }
+        if "loc_additions" not in cols:
+            return {}
+        rows = conn.execute(
+            """
+            SELECT rs.repo, rs.loc_additions
+            FROM repo_snapshots rs
+            INNER JOIN (
+                SELECT repo, MAX(captured_at) AS max_ts
+                FROM repo_snapshots
+                WHERE loc_additions IS NOT NULL
+                GROUP BY repo
+            ) latest ON rs.repo = latest.repo AND rs.captured_at = latest.max_ts
+            """
+        ).fetchall()
+        return {repo: int(val) for repo, val in rows if val is not None}
+    finally:
+        conn.close()
+
+
 def load_tracked_traffic(
     db_path: Path, allowed_repos: set[str] | None = None
 ) -> dict[str, Any]:
@@ -927,8 +1022,35 @@ def collect_stats(
                 full_name = future_map[fut]
                 traffic_by_repo[full_name] = fut.result()
 
+    loc_by_repo: dict[str, int | None] = {}
+    all_repo_names = [r["nameWithOwner"] for r in raw_repos]
+    print(
+        f"Fetching cumulative LOC additions (/stats/code_frequency) for {len(all_repo_names)} repos...",
+        file=sys.stderr,
+    )
+    with concurrent.futures.ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        future_map = {
+            pool.submit(fetch_repo_loc_additions, client, full_name): full_name
+            for full_name in all_repo_names
+        }
+        for fut in concurrent.futures.as_completed(future_map):
+            full_name = future_map[fut]
+            loc_by_repo[full_name] = fut.result()
+
+    db_path = out_dir / db_name
+    prev_loc = load_previous_loc(db_path)
+
     repos = [
-        normalize_repo(client, node, traffic_by_repo.get(node["nameWithOwner"]))
+        normalize_repo(
+            client,
+            node,
+            traffic_by_repo.get(node["nameWithOwner"]),
+            loc_additions=(
+                loc_by_repo[node["nameWithOwner"]]
+                if loc_by_repo.get(node["nameWithOwner"]) is not None
+                else prev_loc.get(node["nameWithOwner"], 0)
+            ),
+        )
         for node in raw_repos
     ]
     repos.sort(
@@ -949,6 +1071,7 @@ def collect_stats(
         "fork_repos": sum(1 for r in repos if r["is_fork"]),
         "size_kb": sum(r["size_kb"] for r in repos),
         "commits_total": sum(r["commits_total"] for r in repos),
+        "loc_additions": sum(r["loc_additions"] for r in repos),
         "stars": sum(r["stars"] for r in repos),
         "forks": sum(r["forks"] for r in repos),
         "watchers": sum(r["watchers"] for r in repos),

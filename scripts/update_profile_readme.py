@@ -36,16 +36,29 @@ MARKER_PATTERN = re.compile(
     flags=re.DOTALL,
 )
 TIMESTAMP_LINE_RE = re.compile(r"Last updated: \d{4}-\d{2}-\d{2} UTC")
+EST_TOKENS_PER_LOC = 1500
 
 
 def fmt_int(value: int) -> str:
     return f"{int(value):,}"
 
 
+def fmt_tokens(loc_additions: int) -> str:
+    tokens = int(loc_additions) * EST_TOKENS_PER_LOC
+    if tokens >= 1_000_000_000:
+        return f"~{tokens / 1_000_000_000:.1f}B"
+    if tokens >= 1_000_000:
+        return f"~{tokens / 1_000_000:.1f}M"
+    if tokens >= 1_000:
+        return f"~{tokens / 1_000:.1f}K"
+    return f"~{tokens:,}"
+
+
 def render_stats_block(
     snapshot: dict[str, Any],
     *,
     top_n: int = 10,
+    new_top: int = 10,
     exclude_repos: set[str] | None = None,
     chart_src: str | None = None,
 ) -> str:
@@ -101,8 +114,8 @@ def render_stats_block(
                 "",
                 "### Top Public Projects",
                 "",
-                "| Repository | Downloads | Clones (14d / Tracked) | Views (14d / Tracked) |",
-                "|---|---:|---:|---:|",
+                "| Repository | Downloads | Clones (14d / Tracked) | Views (14d / Tracked) | LOC Added | Est. Token Burn |",
+                "|---|---:|---:|---:|---:|---:|",
             ]
         )
         for r in project_repos[:top_n]:
@@ -112,8 +125,44 @@ def render_stats_block(
             ctrk = fmt_int(r.get("clones_tracked", r["clones_14d"]))
             v14 = fmt_int(r["views_14d"])
             vtrk = fmt_int(r.get("views_tracked", r["views_14d"]))
+            loc_val = r.get("loc_additions", 0)
+            loc = fmt_int(loc_val)
+            tok = fmt_tokens(loc_val)
             lines.append(
-                f"| [{short_name}]({url}) | {fmt_int(r['release_downloads'])} | {c14} / {ctrk} | {v14} / {vtrk} |"
+                f"| [{short_name}]({url}) | {fmt_int(r['release_downloads'])} | {c14} / {ctrk} | {v14} / {vtrk} | {loc} | {tok} |"
+            )
+
+    new_repos = [
+        r
+        for r in repos
+        if not r["is_private"]
+        and not r["is_fork"]
+        and r["repo"].lower() not in excluded
+    ]
+    new_repos.sort(key=lambda r: r["repo"].lower())
+    new_repos.sort(key=lambda r: (r.get("created_at") or ""), reverse=True)
+
+    if new_repos and new_top > 0:
+        lines.extend(
+            [
+                "",
+                "### New Open-Source Projects",
+                "",
+                "| Repository | Created | Downloads | Clones (14d / Tracked) | LOC Added | Est. Token Burn |",
+                "|---|---|---:|---:|---:|---:|",
+            ]
+        )
+        for r in new_repos[:new_top]:
+            short_name = r["repo"].split("/", 1)[-1]
+            url = r["url"]
+            created_date = (r.get("created_at") or "")[:10]
+            c14 = fmt_int(r["clones_14d"])
+            ctrk = fmt_int(r.get("clones_tracked", r["clones_14d"]))
+            loc_val = r.get("loc_additions", 0)
+            loc = fmt_int(loc_val)
+            tok = fmt_tokens(loc_val)
+            lines.append(
+                f"| [{short_name}]({url}) | {created_date} | {fmt_int(r['release_downloads'])} | {c14} / {ctrk} | {loc} | {tok} |"
             )
 
     if chart_src:
@@ -129,7 +178,7 @@ def render_stats_block(
     lines.extend(
         [
             "",
-            f"<sub>Auto-updated weekly · Traffic tracked since {tracking_since} · Last updated: {captured_date} UTC</sub>",
+            f"<sub>Auto-updated weekly · Traffic tracked since {tracking_since} · Est. token burn ≈ {fmt_int(EST_TOKENS_PER_LOC)} tokens/LOC added · Last updated: {captured_date} UTC</sub>",
             END_MARKER,
         ]
     )
@@ -199,6 +248,12 @@ def main() -> None:
         type=int,
         default=10,
         help="Number of top public projects to display (default: 10).",
+    )
+    parser.add_argument(
+        "--new-top",
+        type=int,
+        default=10,
+        help="Number of newest public projects to display (default: 10).",
     )
     parser.add_argument(
         "--exclude",
@@ -296,6 +351,7 @@ def main() -> None:
     new_block = render_stats_block(
         snapshot,
         top_n=args.top,
+        new_top=args.new_top,
         exclude_repos=set(args.exclude),
         chart_src=chart_src,
     )
