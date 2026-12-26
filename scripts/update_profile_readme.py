@@ -97,13 +97,12 @@ def render_stats_block(
         START_MARKER,
         "## Open-Source Activity",
         "",
-        "| Public Repos | Release Downloads | Clones (14d / Tracked) | Views (14d / Tracked) | Commits |",
-        "|---:|---:|---:|---:|---:|",
+        "| Public Repos | Release Downloads | Clones (14d / Tracked) | Commits |",
+        "|---:|---:|---:|---:|",
         (
             f"| {fmt_int(totals['public_repos'])} "
             f"| {fmt_int(totals['release_downloads'])} "
             f"| {fmt_int(totals['clones_14d'])} / {fmt_int(totals.get('clones_tracked', totals['clones_14d']))} "
-            f"| {fmt_int(totals['views_14d'])} / {fmt_int(totals.get('views_tracked', totals['views_14d']))} "
             f"| {fmt_int(totals['commits_total'])} |"
         ),
     ]
@@ -114,8 +113,8 @@ def render_stats_block(
                 "",
                 "### Top Public Projects",
                 "",
-                "| Repository | Downloads | Clones (14d / Tracked) | Views (14d / Tracked) | LOC Added | Est. Token Burn |",
-                "|---|---:|---:|---:|---:|---:|",
+                "| Repository | Downloads | Clones (14d / Tracked) | LOC Added | Est. Token Burn |",
+                "|---|---:|---:|---:|---:|",
             ]
         )
         for r in project_repos[:top_n]:
@@ -123,13 +122,11 @@ def render_stats_block(
             url = r["url"]
             c14 = fmt_int(r["clones_14d"])
             ctrk = fmt_int(r.get("clones_tracked", r["clones_14d"]))
-            v14 = fmt_int(r["views_14d"])
-            vtrk = fmt_int(r.get("views_tracked", r["views_14d"]))
             loc_val = r.get("loc_additions", 0)
             loc = fmt_int(loc_val)
             tok = fmt_tokens(loc_val)
             lines.append(
-                f"| [{short_name}]({url}) | {fmt_int(r['release_downloads'])} | {c14} / {ctrk} | {v14} / {vtrk} | {loc} | {tok} |"
+                f"| [{short_name}]({url}) | {fmt_int(r['release_downloads'])} | {c14} / {ctrk} | {loc} | {tok} |"
             )
 
     new_repos = [

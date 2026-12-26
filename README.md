@@ -35,24 +35,24 @@ The framework replaces this with:
 <!-- GITHUB-STATS:START -->
 ## Open-Source Activity
 
-| Public Repos | Release Downloads | Clones (14d / Tracked) | Views (14d / Tracked) | Commits |
-|---:|---:|---:|---:|---:|
-| 57 | 1,199 | 3,559 / 4,021 | 253 / 316 | 3,143 |
+| Public Repos | Release Downloads | Clones (14d / Tracked) | Commits |
+|---:|---:|---:|---:|
+| 57 | 1,199 | 3,559 / 4,021 | 3,144 |
 
 ### Top Public Projects
 
-| Repository | Downloads | Clones (14d / Tracked) | Views (14d / Tracked) | LOC Added | Est. Token Burn |
-|---|---:|---:|---:|---:|---:|
-| [SystemMonitor](https://github.com/dparksports/SystemMonitor) | 381 | 61 / 67 | 0 / 0 | 36,638 | ~55.0M |
-| [zai-chat-recovery](https://github.com/dparksports/zai-chat-recovery) | 163 | 266 / 270 | 58 / 62 | 53,456 | ~80.2M |
-| [autocommand](https://github.com/dparksports/autocommand) | 126 | 381 / 475 | 7 / 15 | 346,488 | ~519.7M |
-| [security-robot-mac](https://github.com/dparksports/security-robot-mac) | 96 | 355 / 387 | 34 / 35 | 38,244 | ~57.4M |
-| [mac-copy](https://github.com/dparksports/mac-copy) | 82 | 465 / 493 | 31 / 35 | 16,809 | ~25.2M |
-| [emoji-wifi](https://github.com/dparksports/emoji-wifi) | 75 | 210 / 290 | 20 / 25 | 39,143 | ~58.7M |
-| [turboscribe](https://github.com/dparksports/turboscribe) | 60 | 169 / 177 | 14 / 19 | 22,993 | ~34.5M |
-| [autocommand-ii-archive](https://github.com/dparksports/autocommand-ii-archive) | 38 | 92 / 103 | 2 / 2 | 93,462 | ~140.2M |
-| [shields-up](https://github.com/dparksports/shields-up) | 36 | 91 / 99 | 2 / 3 | 28,267 | ~42.4M |
-| [autocommand-forge](https://github.com/dparksports/autocommand-forge) | 32 | 43 / 43 | 0 / 0 | 24,167 | ~36.3M |
+| Repository | Downloads | Clones (14d / Tracked) | LOC Added | Est. Token Burn |
+|---|---:|---:|---:|---:|
+| [SystemMonitor](https://github.com/dparksports/SystemMonitor) | 381 | 61 / 67 | 36,638 | ~55.0M |
+| [zai-chat-recovery](https://github.com/dparksports/zai-chat-recovery) | 163 | 266 / 270 | 53,456 | ~80.2M |
+| [autocommand](https://github.com/dparksports/autocommand) | 126 | 381 / 475 | 346,488 | ~519.7M |
+| [security-robot-mac](https://github.com/dparksports/security-robot-mac) | 96 | 355 / 387 | 38,244 | ~57.4M |
+| [mac-copy](https://github.com/dparksports/mac-copy) | 82 | 465 / 493 | 16,809 | ~25.2M |
+| [emoji-wifi](https://github.com/dparksports/emoji-wifi) | 75 | 210 / 290 | 39,143 | ~58.7M |
+| [turboscribe](https://github.com/dparksports/turboscribe) | 60 | 169 / 177 | 22,993 | ~34.5M |
+| [autocommand-ii-archive](https://github.com/dparksports/autocommand-ii-archive) | 38 | 92 / 103 | 93,462 | ~140.2M |
+| [shields-up](https://github.com/dparksports/shields-up) | 36 | 91 / 99 | 28,267 | ~42.4M |
+| [autocommand-forge](https://github.com/dparksports/autocommand-forge) | 32 | 43 / 43 | 24,167 | ~36.3M |
 
 ### New Open-Source Projects
 
