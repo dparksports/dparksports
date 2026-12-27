@@ -85,8 +85,8 @@ def render_stats_block(
     ]
     project_repos.sort(
         key=lambda r: (
-            -r["release_downloads"],
             -r.get("clones_tracked", r["clones_14d"]),
+            -r["release_downloads"],
             -r.get("views_tracked", r["views_14d"]),
             -r["stars"],
             r["repo"].lower(),
@@ -244,14 +244,14 @@ def main() -> None:
     parser.add_argument(
         "--top",
         type=int,
-        default=20,
-        help="Number of top public projects to display (default: 20).",
+        default=15,
+        help="Number of top public projects to display (default: 15).",
     )
     parser.add_argument(
         "--new-top",
         type=int,
-        default=20,
-        help="Number of newest public projects to display (default: 20).",
+        default=15,
+        help="Number of newest public projects to display (default: 15).",
     )
     parser.add_argument(
         "--exclude",
