@@ -15,6 +15,7 @@ import argparse
 import concurrent.futures
 import csv
 import datetime
+import hashlib
 import json
 import os
 import re
@@ -591,12 +592,21 @@ def write_csv(path: Path, repos: list[dict[str, Any]]) -> None:
             writer.writerow({k: r.get(k, "") for k in fields})
 
 
+def _db_repo_key(repo: dict[str, Any], anonymize_private: bool) -> str:
+    if anonymize_private and repo.get("is_private"):
+        digest = hashlib.sha256(repo["repo"].encode("utf-8")).hexdigest()[:12]
+        return f"private/{digest}"
+    return repo["repo"]
+
+
 def persist_sqlite(
     db_path: Path,
     captured_at: str,
     account: dict[str, Any],
     totals: dict[str, Any],
     repos: list[dict[str, Any]],
+    *,
+    anonymize_private: bool = False,
 ) -> None:
     conn = sqlite3.connect(db_path)
     try:
@@ -712,6 +722,8 @@ def persist_sqlite(
         )
 
         for r in repos:
+            db_key = _db_repo_key(r, anonymize_private)
+            is_anon = anonymize_private and r.get("is_private")
             conn.execute(
                 """
                 INSERT OR REPLACE INTO repo_snapshots (
@@ -726,9 +738,9 @@ def persist_sqlite(
                 """,
                 (
                     captured_at,
-                    r["repo"],
+                    db_key,
                     r["visibility"],
-                    r["language"],
+                    "" if is_anon else r["language"],
                     r["size_kb"],
                     r["commits_total"],
                     r["stars"],
@@ -744,9 +756,9 @@ def persist_sqlite(
                     r["unique_clones_14d"],
                     r["views_14d"],
                     r["unique_views_14d"],
-                    r["pushed_at"],
+                    "" if is_anon else r["pushed_at"],
                     r["loc_additions"],
-                    r["created_at"],
+                    "" if is_anon else r["created_at"],
                 ),
             )
 
@@ -761,7 +773,7 @@ def persist_sqlite(
                             uniques = MAX(daily_clones.uniques, excluded.uniques),
                             updated_at = excluded.updated_at
                         """,
-                        (r["repo"], day["date"], day["count"], day["uniques"], captured_at),
+                        (db_key, day["date"], day["count"], day["uniques"], captured_at),
                     )
 
             for day in r["views_daily"]:
@@ -775,23 +787,24 @@ def persist_sqlite(
                             uniques = MAX(daily_views.uniques, excluded.uniques),
                             updated_at = excluded.updated_at
                         """,
-                        (r["repo"], day["date"], day["count"], day["uniques"], captured_at),
+                        (db_key, day["date"], day["count"], day["uniques"], captured_at),
                     )
 
-            for asset in r["release_assets"]:
-                conn.execute(
-                    """
-                    INSERT OR REPLACE INTO release_asset_snapshots VALUES (?, ?, ?, ?, ?, ?)
-                    """,
-                    (
-                        captured_at,
-                        r["repo"],
-                        asset["tag_name"],
-                        asset["name"],
-                        asset["download_count"],
-                        asset["size_bytes"],
-                    ),
-                )
+            if not is_anon:
+                for asset in r["release_assets"]:
+                    conn.execute(
+                        """
+                        INSERT OR REPLACE INTO release_asset_snapshots VALUES (?, ?, ?, ?, ?, ?)
+                        """,
+                        (
+                            captured_at,
+                            db_key,
+                            asset["tag_name"],
+                            asset["name"],
+                            asset["download_count"],
+                            asset["size_bytes"],
+                        ),
+                    )
 
         conn.commit()
     finally:
@@ -980,6 +993,7 @@ def collect_stats(
     org: str | None = None,
     include_collaborator: bool = False,
     public_only: bool = False,
+    anonymize_private: bool = False,
     out_dir: Path,
     db_name: str = "github_stats.db",
     workers: int = 6,
@@ -1048,7 +1062,13 @@ def collect_stats(
             loc_additions=(
                 loc_by_repo[node["nameWithOwner"]]
                 if loc_by_repo.get(node["nameWithOwner"]) is not None
-                else prev_loc.get(node["nameWithOwner"], 0)
+                else prev_loc.get(
+                    _db_repo_key(
+                        {"repo": node["nameWithOwner"], "is_private": bool(node["isPrivate"])},
+                        anonymize_private,
+                    ),
+                    0,
+                )
             ),
         )
         for node in raw_repos
@@ -1093,13 +1113,21 @@ def collect_stats(
 
     out_dir.mkdir(parents=True, exist_ok=True)
     db_path = out_dir / db_name
-    persist_sqlite(db_path, captured_at, account, totals, repos)
+    persist_sqlite(
+        db_path,
+        captured_at,
+        account,
+        totals,
+        repos,
+        anonymize_private=anonymize_private,
+    )
 
-    allowed_repo_names = {r["repo"] for r in repos}
+    allowed_repo_names = {_db_repo_key(r, anonymize_private) for r in repos}
     tracked = load_tracked_traffic(db_path, allowed_repos=allowed_repo_names)
     for r in repos:
-        r["clones_tracked"] = tracked["clones_by_repo"].get(r["repo"], r["clones_14d"])
-        r["views_tracked"] = tracked["views_by_repo"].get(r["repo"], r["views_14d"])
+        db_key = _db_repo_key(r, anonymize_private)
+        r["clones_tracked"] = tracked["clones_by_repo"].get(db_key, r["clones_14d"])
+        r["views_tracked"] = tracked["views_by_repo"].get(db_key, r["views_14d"])
     totals["clones_tracked"] = tracked["clones_total"]
     totals["views_tracked"] = tracked["views_total"]
     totals["tracking_since"] = tracked["tracking_since"]

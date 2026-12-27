@@ -97,10 +97,10 @@ def render_stats_block(
         START_MARKER,
         "## Open-Source Activity",
         "",
-        "| Public Repos | Release Downloads | Clones (14d / Tracked) | Commits | Cumulative LOC |",
+        "| All Repos | Release Downloads | Clones (14d / Tracked) | Commits | Cumulative LOC |",
         "|---:|---:|---:|---:|---:|",
         (
-            f"| {fmt_int(totals['public_repos'])} "
+            f"| {fmt_int(totals['repos_total'])} "
             f"| {fmt_int(totals['release_downloads'])} "
             f"| {fmt_int(totals['clones_14d'])} / {fmt_int(totals.get('clones_tracked', totals['clones_14d']))} "
             f"| {fmt_int(totals['commits_total'])} "
@@ -244,14 +244,14 @@ def main() -> None:
     parser.add_argument(
         "--top",
         type=int,
-        default=10,
-        help="Number of top public projects to display (default: 10).",
+        default=20,
+        help="Number of top public projects to display (default: 20).",
     )
     parser.add_argument(
         "--new-top",
         type=int,
-        default=10,
-        help="Number of newest public projects to display (default: 10).",
+        default=20,
+        help="Number of newest public projects to display (default: 20).",
     )
     parser.add_argument(
         "--exclude",
@@ -310,7 +310,8 @@ def main() -> None:
                 shutil.copy2(existing_db, tmp_dir / args.db_name)
             snapshot, _ = stats_mod.collect_stats(
                 token=token,
-                public_only=True,
+                public_only=False,
+                anonymize_private=True,
                 out_dir=tmp_dir,
                 db_name=args.db_name,
                 workers=args.workers,
@@ -319,18 +320,14 @@ def main() -> None:
     else:
         snapshot, db_path = stats_mod.collect_stats(
             token=token,
-            public_only=True,
+            public_only=False,
+            anonymize_private=True,
             out_dir=args.out_dir,
             db_name=args.db_name,
             workers=args.workers,
             write_json_csv=args.write_json_csv,
         )
-        print(f"Updated public-only SQLite database: {db_path}", file=sys.stderr)
-
-    # Extra defense-in-depth verification before touching a public profile README.
-    private_leaks = [r["repo"] for r in snapshot["repositories"] if r.get("is_private")]
-    if private_leaks:
-        raise SystemExit(f"Safety abort: private repositories detected in public-only mode: {private_leaks}")
+        print(f"Updated SQLite database (private repos anonymized): {db_path}", file=sys.stderr)
 
     if args.dry_run:
         chart_src = "stats/traffic_trend.svg"
