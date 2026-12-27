@@ -35,18 +35,18 @@ The framework replaces this with:
 <!-- GITHUB-STATS:START -->
 ## Open-Source Activity
 
-| Public Repos | Release Downloads | Clones (14d / Tracked) | Commits |
-|---:|---:|---:|---:|
-| 57 | 1,199 | 3,559 / 4,021 | 3,144 |
+| Public Repos | Release Downloads | Clones (14d / Tracked) | Commits | Cumulative LOC |
+|---:|---:|---:|---:|---:|
+| 58 | 1,190 | 3,559 / 4,021 | 3,178 | 8,759,030 |
 
 ### Top Public Projects
 
 | Repository | Downloads | Clones (14d / Tracked) | LOC Added | Est. Token Burn |
 |---|---:|---:|---:|---:|
 | [SystemMonitor](https://github.com/dparksports/SystemMonitor) | 381 | 61 / 67 | 36,638 | ~55.0M |
-| [zai-chat-recovery](https://github.com/dparksports/zai-chat-recovery) | 163 | 266 / 270 | 53,456 | ~80.2M |
+| [zai-chat-recovery](https://github.com/dparksports/zai-chat-recovery) | 163 | 266 / 270 | 54,750 | ~82.1M |
 | [autocommand](https://github.com/dparksports/autocommand) | 126 | 381 / 475 | 346,488 | ~519.7M |
-| [security-robot-mac](https://github.com/dparksports/security-robot-mac) | 96 | 355 / 387 | 38,244 | ~57.4M |
+| [security-robot-mac](https://github.com/dparksports/security-robot-mac) | 97 | 355 / 387 | 38,244 | ~57.4M |
 | [mac-copy](https://github.com/dparksports/mac-copy) | 82 | 465 / 493 | 16,809 | ~25.2M |
 | [emoji-wifi](https://github.com/dparksports/emoji-wifi) | 75 | 210 / 290 | 39,143 | ~58.7M |
 | [turboscribe](https://github.com/dparksports/turboscribe) | 60 | 169 / 177 | 22,993 | ~34.5M |
@@ -58,8 +58,9 @@ The framework replaces this with:
 
 | Repository | Created | Downloads | Clones (14d / Tracked) | LOC Added | Est. Token Burn |
 |---|---|---:|---:|---:|---:|
+| [zode-native](https://github.com/dparksports/zode-native) | 2026-12-26 | 0 | 0 / 0 | 4,600,375 | ~6.9B |
 | [aleth](https://github.com/dparksports/aleth) | 2026-12-25 | 0 | 0 / 0 | 8,366 | ~12.5M |
-| [thunder-copy](https://github.com/dparksports/thunder-copy) | 2026-12-25 | 12 | 46 / 46 | 8,222 | ~12.3M |
+| [thunder-copy](https://github.com/dparksports/thunder-copy) | 2026-12-25 | 2 | 46 / 46 | 10,126 | ~15.2M |
 | [zcode-migrate](https://github.com/dparksports/zcode-migrate) | 2026-12-25 | 32 | 37 / 37 | 19,115 | ~28.7M |
 | [holographic-state-capacity](https://github.com/dparksports/holographic-state-capacity) | 2026-12-21 | 0 | 1 / 1 | 81,304 | ~122.0M |
 | [spamreply](https://github.com/dparksports/spamreply) | 2026-12-20 | 3 | 3 / 3 | 7,261 | ~10.9M |
@@ -67,13 +68,12 @@ The framework replaces this with:
 | [mac-copy](https://github.com/dparksports/mac-copy) | 2026-12-10 | 82 | 465 / 493 | 16,809 | ~25.2M |
 | [ultrafast-browser](https://github.com/dparksports/ultrafast-browser) | 2026-11-19 | 0 | 8 / 8 | 116,669 | ~175.0M |
 | [BootSeal](https://github.com/dparksports/BootSeal) | 2026-11-17 | 0 | 4 / 4 | 5,888 | ~8.8M |
-| [security-robot-mac](https://github.com/dparksports/security-robot-mac) | 2026-11-16 | 96 | 355 / 387 | 38,244 | ~57.4M |
 
 ### Weekly Traffic Trend
 
 ![Weekly clones and views across public repositories](stats/traffic_trend.svg)
 
-<sub>Auto-updated weekly · Traffic tracked since 2026-11-28 · Est. token burn ≈ 1,500 tokens/LOC added · Last updated: 2026-12-26 UTC</sub>
+<sub>Auto-updated weekly · Traffic tracked since 2026-11-28 · Est. token burn ≈ 1,500 tokens/LOC added · Last updated: 2026-12-27 UTC</sub>
 <!-- GITHUB-STATS:END -->
 
 ---

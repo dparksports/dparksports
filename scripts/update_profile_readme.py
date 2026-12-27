@@ -97,13 +97,14 @@ def render_stats_block(
         START_MARKER,
         "## Open-Source Activity",
         "",
-        "| Public Repos | Release Downloads | Clones (14d / Tracked) | Commits |",
-        "|---:|---:|---:|---:|",
+        "| Public Repos | Release Downloads | Clones (14d / Tracked) | Commits | Cumulative LOC |",
+        "|---:|---:|---:|---:|---:|",
         (
             f"| {fmt_int(totals['public_repos'])} "
             f"| {fmt_int(totals['release_downloads'])} "
             f"| {fmt_int(totals['clones_14d'])} / {fmt_int(totals.get('clones_tracked', totals['clones_14d']))} "
-            f"| {fmt_int(totals['commits_total'])} |"
+            f"| {fmt_int(totals['commits_total'])} "
+            f"| {fmt_int(totals.get('loc_additions', 0))} |"
         ),
     ]
 
