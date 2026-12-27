@@ -108,57 +108,17 @@ def render_stats_block(
         ),
     ]
 
-    if project_repos and top_n > 0:
+    def append_project_table(title: str, rows: list[dict[str, Any]]) -> None:
         lines.extend(
             [
                 "",
-                "### Top Public Projects",
-                "",
-                "| Repository | Downloads | Clones (14d / Tracked) | LOC Added | Est. Token Burn |",
-                "|---|---:|---:|---:|---:|",
-            ]
-        )
-        for r in project_repos[:top_n]:
-            short_name = r["repo"].split("/", 1)[-1]
-            url = r["url"]
-            c14 = fmt_int(r["clones_14d"])
-            ctrk = fmt_int(r.get("clones_tracked", r["clones_14d"]))
-            loc_val = r.get("loc_additions", 0)
-            loc = fmt_int(loc_val)
-            tok = fmt_tokens(loc_val)
-            lines.append(
-                f"| [{short_name}]({url}) | {fmt_int(r['release_downloads'])} | {c14} / {ctrk} | {loc} | {tok} |"
-            )
-
-    new_repos = [
-        r
-        for r in repos
-        if not r["is_private"]
-        and not r["is_fork"]
-        and r["repo"].lower() not in excluded
-    ]
-    new_repos.sort(key=lambda r: r["repo"].lower())
-    new_repos.sort(key=lambda r: (r.get("created_at") or ""), reverse=True)
-    top_new_repos = sorted(
-        new_repos[:new_top],
-        key=lambda r: (
-            -r["release_downloads"],
-            -r.get("clones_tracked", r["clones_14d"]),
-            r["repo"].lower(),
-        ),
-    )
-
-    if top_new_repos and new_top > 0:
-        lines.extend(
-            [
-                "",
-                "### New Open-Source Projects",
+                f"### {title}",
                 "",
                 "| Repository | Created | Downloads | Clones (14d / Tracked) | LOC Added | Est. Token Burn |",
                 "|---|---|---:|---:|---:|---:|",
             ]
         )
-        for r in top_new_repos:
+        for r in rows:
             short_name = r["repo"].split("/", 1)[-1]
             url = r["url"]
             created_date = (r.get("created_at") or "")[:10]
@@ -170,6 +130,23 @@ def render_stats_block(
             lines.append(
                 f"| [{short_name}]({url}) | {created_date} | {fmt_int(r['release_downloads'])} | {c14} / {ctrk} | {loc} | {tok} |"
             )
+
+    if project_repos and top_n > 0:
+        append_project_table("Top Public Projects", project_repos[:top_n])
+
+    by_clones = sorted(
+        project_repos,
+        key=lambda r: (
+            -r.get("clones_tracked", r["clones_14d"]),
+            -r["release_downloads"],
+            -r.get("views_tracked", r["views_14d"]),
+            -r["stars"],
+            r["repo"].lower(),
+        ),
+    )
+
+    if by_clones and new_top > 0:
+        append_project_table("Top Public Projects (by Clones)", by_clones[:new_top])
 
     if chart_src:
         lines.extend(
