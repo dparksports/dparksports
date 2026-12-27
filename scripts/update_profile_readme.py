@@ -85,8 +85,8 @@ def render_stats_block(
     ]
     project_repos.sort(
         key=lambda r: (
-            -r.get("clones_tracked", r["clones_14d"]),
             -r["release_downloads"],
+            -r.get("clones_tracked", r["clones_14d"]),
             -r.get("views_tracked", r["views_14d"]),
             -r["stars"],
             r["repo"].lower(),
@@ -139,8 +139,16 @@ def render_stats_block(
     ]
     new_repos.sort(key=lambda r: r["repo"].lower())
     new_repos.sort(key=lambda r: (r.get("created_at") or ""), reverse=True)
+    top_new_repos = sorted(
+        new_repos[:new_top],
+        key=lambda r: (
+            -r["release_downloads"],
+            -r.get("clones_tracked", r["clones_14d"]),
+            r["repo"].lower(),
+        ),
+    )
 
-    if new_repos and new_top > 0:
+    if top_new_repos and new_top > 0:
         lines.extend(
             [
                 "",
@@ -150,7 +158,7 @@ def render_stats_block(
                 "|---|---|---:|---:|---:|---:|",
             ]
         )
-        for r in new_repos[:new_top]:
+        for r in top_new_repos:
             short_name = r["repo"].split("/", 1)[-1]
             url = r["url"]
             created_date = (r.get("created_at") or "")[:10]
