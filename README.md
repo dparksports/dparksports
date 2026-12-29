@@ -81,7 +81,7 @@ The framework replaces this with:
 
 ### Weekly Traffic Trend
 
-![Weekly clones and views across public repositories](stats/traffic_trend.svg)
+![Weekly clones and release downloads across repositories](stats/traffic_trend.svg)
 
 <sub>Auto-updated weekly · Traffic tracked since 2026-11-28 · Est. token burn ≈ 1,500 tokens/LOC added · Last updated: 2026-12-29 UTC</sub>
 <!-- GITHUB-STATS:END -->

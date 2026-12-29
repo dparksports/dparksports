@@ -154,7 +154,7 @@ def render_stats_block(
                 "",
                 "### Weekly Traffic Trend",
                 "",
-                f"![Weekly clones and views across public repositories]({chart_src})",
+                f"![Weekly clones and release downloads across repositories]({chart_src})",
             ]
         )
 

@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
-"""Render a weekly clones/views trend chart as a self-contained SVG.
+"""Render a weekly clones and release downloads trend chart as a self-contained SVG.
 
-Aggregates the daily rows in the stats SQLite DB (public_stats.db) into ISO
-weeks (Monday start) and draws a grouped bar chart — one panel for weekly
-clones, one for weekly repository views — using only the Python standard
-library. The output SVG is committed next to the DB and embedded in the
-profile README, so GitHub renders it inline. Styling adapts to GitHub's
-dark mode via a prefers-color-scheme media query.
+Aggregates daily clone rows and account download snapshots in the stats SQLite
+DB (public_stats.db) into ISO weeks (Monday start) and draws a two-panel bar
+chart — one panel for weekly clones, one for cumulative release downloads —
+using only the Python standard library. The output SVG is committed next to the
+DB and embedded in the profile README, so GitHub renders it inline. Styling
+adapts to GitHub's dark mode via a prefers-color-scheme media query.
 """
 
 from __future__ import annotations
@@ -16,8 +16,8 @@ import sqlite3
 from pathlib import Path
 from typing import Any
 
-CLONES_COLOR = "#2f81f7"  # GitHub blue
-VIEWS_COLOR = "#8250df"   # GitHub purple
+CLONES_COLOR = "#2f81f7"     # GitHub blue
+DOWNLOADS_COLOR = "#2da44e"  # GitHub green
 
 STYLE = """<style>
   text { fill: #57606a; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
@@ -39,7 +39,7 @@ def _week_start(day: dt.date) -> dt.date:
 def load_weekly_series(
     db_path: Path, max_weeks: int = 12
 ) -> tuple[list[dict[str, Any]], Any, Any]:
-    """Aggregate daily clone/view rows into weekly buckets.
+    """Aggregate daily clone rows and download snapshots into weekly buckets.
 
     Returns (weeks, first_data_date, last_data_date). Weeks with no data
     between the first and last observed weeks are filled with zeros, and only
@@ -52,15 +52,23 @@ def load_weekly_series(
     all_days: list[dt.date] = []
     conn = sqlite3.connect(db_path)
     try:
-        for table, key in (("daily_clones", "clones"), ("daily_views", "views")):
-            for day, total in conn.execute(
-                f"SELECT date, SUM(count) FROM {table} GROUP BY date"
-            ):
-                d = dt.date.fromisoformat(day)
-                all_days.append(d)
-                ws = _week_start(d)
-                bucket = weekly.setdefault(ws, {"clones": 0, "views": 0})
-                bucket[key] += int(total or 0)
+        for day, total in conn.execute(
+            "SELECT date, SUM(count) FROM daily_clones GROUP BY date"
+        ):
+            d = dt.date.fromisoformat(day)
+            all_days.append(d)
+            ws = _week_start(d)
+            bucket = weekly.setdefault(ws, {"clones": 0, "downloads": 0})
+            bucket["clones"] += int(total or 0)
+
+        for captured_at, downloads in conn.execute(
+            "SELECT captured_at, COALESCE(release_downloads, 0) FROM account_snapshots ORDER BY captured_at ASC"
+        ):
+            d = dt.date.fromisoformat(captured_at[:10])
+            all_days.append(d)
+            ws = _week_start(d)
+            bucket = weekly.setdefault(ws, {"clones": 0, "downloads": 0})
+            bucket["downloads"] = int(downloads or 0)
     finally:
         conn.close()
 
@@ -76,7 +84,7 @@ def load_weekly_series(
             {
                 "week_start": cursor,
                 "clones": entry["clones"] if entry else 0,
-                "views": entry["views"] if entry else 0,
+                "downloads": entry["downloads"] if entry else 0,
             }
         )
         cursor += dt.timedelta(days=7)
@@ -181,7 +189,7 @@ def generate_chart(db_path: Path, out_path: Path, weeks: int = 12) -> Path | Non
     parts: list[str] = []
     for x0, x1, title, metric, color in (
         (p1_x0, p1_x1, "Clones per week", "clones", CLONES_COLOR),
-        (p2_x0, p2_x1, "Views per week", "views", VIEWS_COLOR),
+        (p2_x0, p2_x1, "Release downloads (cumulative)", "downloads", DOWNLOADS_COLOR),
     ):
         _draw_panel(
             parts,
@@ -199,19 +207,19 @@ def generate_chart(db_path: Path, out_path: Path, weeks: int = 12) -> Path | Non
 
     partial_footnote = (
         '<text font-size="8" x="%.0f" y="%.0f">* partial weeks at tracking boundaries · '
-        "weekly totals include all public repos</text>" % (left, height - 6)
+        "totals include all tracked repos</text>" % (left, height - 6)
     )
 
     svg = "\n".join(
         [
             '<svg xmlns="http://www.w3.org/2000/svg" width="{:.0f}" height="{:.0f}" '
             'role="img" aria-labelledby="chartTitle chartDesc">'.format(width, height),
-            '<title id="chartTitle">Weekly clones and views</title>',
-            '<desc id="chartDesc">Bar charts of weekly git clones and repository views '
-            "across public repositories, aggregated Monday-start ISO weeks.</desc>",
+            '<title id="chartTitle">Weekly clones and release downloads</title>',
+            '<desc id="chartDesc">Bar charts of weekly git clones and cumulative release downloads '
+            "across tracked repositories, aggregated Monday-start ISO weeks.</desc>",
             STYLE,
             f'<text class="title" x="{left:.0f}" y="24" font-size="13" '
-            f'font-weight="600">Weekly traffic trend</text>',
+            f'font-weight="600">Weekly clones &amp; downloads</text>',
             f'<text x="{width - right:.0f}" y="24" font-size="9" text-anchor="end">'
             f"as of {last_day.isoformat()} · tracked since {first_day.isoformat()}</text>",
             *parts,
