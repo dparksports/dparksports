@@ -37,53 +37,53 @@ The framework replaces this with:
 
 | All Repos | Release Downloads | Clones (14d / Tracked) | Commits | Cumulative LOC |
 |---:|---:|---:|---:|---:|
-| 84 | 1,068 | 3,586 / 4,004 | 3,214 | 9,519,547 |
+| 84 | 1,078 | 3,682 / 5,503 | 3,265 | 9,542,779 |
 
 ### Top Public Projects
 
 | Repository | Created | Downloads | Clones (14d / Tracked) | LOC Added | Est. Token Burn |
 |---|---|---:|---:|---:|---:|
-| [SystemMonitor](https://github.com/dparksports/SystemMonitor) | 2025-12-29 | 381 | 61 / 67 | 36,638 | ~55.0M |
-| [autocommand](https://github.com/dparksports/autocommand) | 2026-05-02 | 126 | 381 / 475 | 346,488 | ~519.7M |
-| [security-robot-mac](https://github.com/dparksports/security-robot-mac) | 2026-11-16 | 97 | 355 / 387 | 38,244 | ~57.4M |
-| [mac-copy](https://github.com/dparksports/mac-copy) | 2026-12-10 | 82 | 465 / 493 | 16,809 | ~25.2M |
-| [emoji-wifi](https://github.com/dparksports/emoji-wifi) | 2025-12-03 | 75 | 210 / 290 | 39,143 | ~58.7M |
-| [turboscribe](https://github.com/dparksports/turboscribe) | 2026-02-08 | 60 | 169 / 177 | 22,993 | ~34.5M |
-| [zai-chat-recovery](https://github.com/dparksports/zai-chat-recovery) | 2026-10-17 | 56 | 266 / 270 | 58,536 | ~87.8M |
-| [shields-up](https://github.com/dparksports/shields-up) | 2026-10-11 | 36 | 91 / 99 | 28,267 | ~42.4M |
-| [autocommand-forge](https://github.com/dparksports/autocommand-forge) | 2026-11-01 | 32 | 43 / 43 | 24,167 | ~36.3M |
-| [zcode-migrate](https://github.com/dparksports/zcode-migrate) | 2026-12-25 | 32 | 37 / 37 | 19,115 | ~28.7M |
-| [zode-native](https://github.com/dparksports/zode-native) | 2026-12-26 | 22 | 0 / 0 | 4,613,253 | ~6.9B |
-| [SecureFileMonitor](https://github.com/dparksports/SecureFileMonitor) | 2026-01-09 | 11 | 4 / 4 | 10,218 | ~15.3M |
-| [cove](https://github.com/dparksports/cove) | 2026-12-13 | 9 | 22 / 22 | 16,652 | ~25.0M |
-| [windows-robot](https://github.com/dparksports/windows-robot) | 2026-11-11 | 9 | 8 / 8 | 16,714 | ~25.1M |
-| [myfirewall-windows](https://github.com/dparksports/myfirewall-windows) | 2026-05-12 | 6 | 96 / 108 | 15,473 | ~23.2M |
+| [SystemMonitor](https://github.com/dparksports/SystemMonitor) | 2025-12-29 | 381 | 39 / 71 | 36,638 | ~55.0M |
+| [autocommand](https://github.com/dparksports/autocommand) | 2026-05-02 | 126 | 319 / 485 | 346,488 | ~519.7M |
+| [security-robot-mac](https://github.com/dparksports/security-robot-mac) | 2026-11-16 | 113 | 393 / 520 | 38,879 | ~58.3M |
+| [mac-copy](https://github.com/dparksports/mac-copy) | 2026-12-10 | 82 | 369 / 498 | 16,809 | ~25.2M |
+| [emoji-wifi](https://github.com/dparksports/emoji-wifi) | 2025-12-03 | 75 | 176 / 304 | 39,143 | ~58.7M |
+| [turboscribe](https://github.com/dparksports/turboscribe) | 2026-02-08 | 60 | 147 / 185 | 22,993 | ~34.5M |
+| [zai-chat-recovery](https://github.com/dparksports/zai-chat-recovery) | 2026-10-17 | 56 | 170 / 405 | 58,536 | ~87.8M |
+| [shields-up](https://github.com/dparksports/shields-up) | 2026-10-11 | 36 | 62 / 103 | 28,267 | ~42.4M |
+| [zcode-migrate](https://github.com/dparksports/zcode-migrate) | 2026-12-25 | 32 | 75 / 75 | 19,115 | ~28.7M |
+| [autocommand-forge](https://github.com/dparksports/autocommand-forge) | 2026-11-01 | 32 | 42 / 47 | 24,167 | ~36.3M |
+| [zcode-native](https://github.com/dparksports/zcode-native) | 2026-12-26 | 16 | 280 / 280 | 4,622,798 | ~6.9B |
+| [SecureFileMonitor](https://github.com/dparksports/SecureFileMonitor) | 2026-01-09 | 11 | 10 / 12 | 10,218 | ~15.3M |
+| [cove](https://github.com/dparksports/cove) | 2026-12-13 | 9 | 67 / 87 | 16,652 | ~25.0M |
+| [windows-robot](https://github.com/dparksports/windows-robot) | 2026-11-11 | 9 | 12 / 18 | 16,714 | ~25.1M |
+| [myfirewall-windows](https://github.com/dparksports/myfirewall-windows) | 2026-05-12 | 6 | 74 / 115 | 15,473 | ~23.2M |
 
 ### Top Public Projects (by Clones)
 
 | Repository | Created | Downloads | Clones (14d / Tracked) | LOC Added | Est. Token Burn |
 |---|---|---:|---:|---:|---:|
-| [mac-copy](https://github.com/dparksports/mac-copy) | 2026-12-10 | 82 | 465 / 493 | 16,809 | ~25.2M |
-| [autocommand](https://github.com/dparksports/autocommand) | 2026-05-02 | 126 | 381 / 475 | 346,488 | ~519.7M |
-| [security-robot-mac](https://github.com/dparksports/security-robot-mac) | 2026-11-16 | 97 | 355 / 387 | 38,244 | ~57.4M |
-| [emoji-wifi](https://github.com/dparksports/emoji-wifi) | 2025-12-03 | 75 | 210 / 290 | 39,143 | ~58.7M |
-| [zai-chat-recovery](https://github.com/dparksports/zai-chat-recovery) | 2026-10-17 | 56 | 266 / 270 | 58,536 | ~87.8M |
-| [turboscribe](https://github.com/dparksports/turboscribe) | 2026-02-08 | 60 | 169 / 177 | 22,993 | ~34.5M |
-| [myfirewall-windows](https://github.com/dparksports/myfirewall-windows) | 2026-05-12 | 6 | 96 / 108 | 15,473 | ~23.2M |
-| [shields-up](https://github.com/dparksports/shields-up) | 2026-10-11 | 36 | 91 / 99 | 28,267 | ~42.4M |
-| [fastmark](https://github.com/dparksports/fastmark) | 2026-10-21 | 6 | 81 / 88 | 17,192 | ~25.8M |
-| [myfirewall-ubuntu](https://github.com/dparksports/myfirewall-ubuntu) | 2026-06-12 | 0 | 75 / 83 | 10,351 | ~15.5M |
-| [antigravity](https://github.com/dparksports/antigravity) | 2026-03-31 | 0 | 66 / 79 | 13,822 | ~20.7M |
-| [Holographic-Language-for-AI](https://github.com/dparksports/Holographic-Language-for-AI) | 2026-03-14 | 0 | 62 / 70 | 1,770 | ~2.7M |
-| [SystemMonitor](https://github.com/dparksports/SystemMonitor) | 2025-12-29 | 381 | 61 / 67 | 36,638 | ~55.0M |
-| [nvsa-os](https://github.com/dparksports/nvsa-os) | 2026-08-18 | 0 | 57 / 65 | 10,281 | ~15.4M |
-| [FirewallManager](https://github.com/dparksports/FirewallManager) | 2026-07-16 | 0 | 46 / 56 | 2,393 | ~3.6M |
+| [security-robot-mac](https://github.com/dparksports/security-robot-mac) | 2026-11-16 | 113 | 393 / 520 | 38,879 | ~58.3M |
+| [mac-copy](https://github.com/dparksports/mac-copy) | 2026-12-10 | 82 | 369 / 498 | 16,809 | ~25.2M |
+| [autocommand](https://github.com/dparksports/autocommand) | 2026-05-02 | 126 | 319 / 485 | 346,488 | ~519.7M |
+| [zai-chat-recovery](https://github.com/dparksports/zai-chat-recovery) | 2026-10-17 | 56 | 170 / 405 | 58,536 | ~87.8M |
+| [emoji-wifi](https://github.com/dparksports/emoji-wifi) | 2025-12-03 | 75 | 176 / 304 | 39,143 | ~58.7M |
+| [zcode-native](https://github.com/dparksports/zcode-native) | 2026-12-26 | 16 | 280 / 280 | 4,622,798 | ~6.9B |
+| [turboscribe](https://github.com/dparksports/turboscribe) | 2026-02-08 | 60 | 147 / 185 | 22,993 | ~34.5M |
+| [thunder-copy](https://github.com/dparksports/thunder-copy) | 2026-12-25 | 2 | 178 / 178 | 10,126 | ~15.2M |
+| [harnessOS](https://github.com/dparksports/harnessOS) | 2026-09-27 | 0 | 84 / 117 | 57,616 | ~86.4M |
+| [myfirewall-windows](https://github.com/dparksports/myfirewall-windows) | 2026-05-12 | 6 | 74 / 115 | 15,473 | ~23.2M |
+| [aleth](https://github.com/dparksports/aleth) | 2026-12-25 | 0 | 104 / 104 | 13,231 | ~19.8M |
+| [shields-up](https://github.com/dparksports/shields-up) | 2026-10-11 | 36 | 62 / 103 | 28,267 | ~42.4M |
+| [fastmark](https://github.com/dparksports/fastmark) | 2026-10-21 | 6 | 52 / 94 | 17,192 | ~25.8M |
+| [model-generator](https://github.com/dparksports/model-generator) | 2026-03-29 | 0 | 92 / 92 | 11,513 | ~17.3M |
+| [cove](https://github.com/dparksports/cove) | 2026-12-13 | 9 | 67 / 87 | 16,652 | ~25.0M |
 
 ### Weekly Traffic Trend
 
 ![Weekly clones and views across public repositories](stats/traffic_trend.svg)
 
-<sub>Auto-updated weekly · Traffic tracked since 2026-11-28 · Est. token burn ≈ 1,500 tokens/LOC added · Last updated: 2026-12-27 UTC</sub>
+<sub>Auto-updated weekly · Traffic tracked since 2026-11-28 · Est. token burn ≈ 1,500 tokens/LOC added · Last updated: 2026-12-29 UTC</sub>
 <!-- GITHUB-STATS:END -->
 
 ---
