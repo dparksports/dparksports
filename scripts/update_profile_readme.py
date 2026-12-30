@@ -54,6 +54,26 @@ def fmt_tokens(loc_additions: int) -> str:
     return f"~{tokens:,}"
 
 
+def _format_rank_cell(curr_rank: int, prev_rank: int | None) -> str:
+    if prev_rank is None:
+        return f"{curr_rank} (NEW)"
+    diff = prev_rank - curr_rank
+    if diff > 0:
+        return f"{curr_rank} (▲{diff})"
+    if diff < 0:
+        return f"{curr_rank} (▼{-diff})"
+    return f"{curr_rank} (—)"
+
+
+def _format_delta(current: int, previous: int | None) -> str:
+    if previous is None:
+        return ""
+    diff = current - previous
+    if diff > 0:
+        return f" (+{fmt_int(diff)})"
+    return ""
+
+
 def render_stats_block(
     snapshot: dict[str, Any],
     *,
@@ -61,6 +81,7 @@ def render_stats_block(
     new_top: int = 10,
     exclude_repos: set[str] | None = None,
     chart_src: str | None = None,
+    baseline: dict[str, Any] | None = None,
 ) -> str:
     totals = snapshot["totals"]
     repos = snapshot["repositories"]
@@ -83,15 +104,55 @@ def render_stats_block(
             or r["stars"] > 0
         )
     ]
-    project_repos.sort(
-        key=lambda r: (
-            -r["release_downloads"],
-            -r.get("clones_tracked", r["clones_14d"]),
-            -r.get("views_tracked", r["views_14d"]),
-            -r["stars"],
-            r["repo"].lower(),
-        )
+    dl_sort_key = lambda r: (
+        -r["release_downloads"],
+        -r.get("clones_tracked", r["clones_14d"]),
+        -r.get("views_tracked", r["views_14d"]),
+        -r["stars"],
+        r["repo"].lower(),
     )
+    clones_sort_key = lambda r: (
+        -r.get("clones_tracked", r["clones_14d"]),
+        -r["release_downloads"],
+        -r.get("views_tracked", r["views_14d"]),
+        -r["stars"],
+        r["repo"].lower(),
+    )
+
+    project_repos.sort(key=dl_sort_key)
+
+    base_repos = (baseline or {}).get("repos") or {}
+    base_date = (baseline or {}).get("baseline_date")
+    prev_candidates: list[dict[str, Any]] = []
+    if base_repos:
+        for r in project_repos:
+            prev = base_repos.get(r["repo"])
+            if not prev:
+                continue
+            if (
+                prev["release_downloads"] > 0
+                or prev["clones_tracked"] > 0
+                or prev["views_tracked"] > 0
+                or prev["stars"] > 0
+            ):
+                prev_candidates.append(
+                    {
+                        "repo": r["repo"],
+                        "release_downloads": prev["release_downloads"],
+                        "clones_14d": prev["clones_tracked"],
+                        "clones_tracked": prev["clones_tracked"],
+                        "views_14d": prev["views_tracked"],
+                        "views_tracked": prev["views_tracked"],
+                        "stars": prev["stars"],
+                    }
+                )
+
+    prev_dl_ranks = {
+        r["repo"]: i + 1 for i, r in enumerate(sorted(prev_candidates, key=dl_sort_key))
+    }
+    prev_clones_ranks = {
+        r["repo"]: i + 1 for i, r in enumerate(sorted(prev_candidates, key=clones_sort_key))
+    }
 
     lines = [
         START_MARKER,
@@ -108,45 +169,55 @@ def render_stats_block(
         ),
     ]
 
-    def append_project_table(title: str, rows: list[dict[str, Any]]) -> None:
+    def append_project_table(
+        title: str, rows: list[dict[str, Any]], prev_ranks: dict[str, int]
+    ) -> None:
         lines.extend(
             [
                 "",
                 f"### {title}",
                 "",
-                "| Repository | Created | Downloads | Clones (14d / Tracked) | LOC Added | Est. Token Burn |",
-                "|---|---|---:|---:|---:|---:|",
+                "| # | Repository | Created | Downloads | Clones (14d / Tracked) | LOC Added | Est. Token Burn |",
+                "|---:|---|---|---:|---:|---:|---:|",
             ]
         )
-        for r in rows:
+        for idx, r in enumerate(rows, start=1):
             short_name = r["repo"].split("/", 1)[-1]
             url = r["url"]
             created_date = (r.get("created_at") or "")[:10]
             c14 = fmt_int(r["clones_14d"])
-            ctrk = fmt_int(r.get("clones_tracked", r["clones_14d"]))
+            ctrk_val = r.get("clones_tracked", r["clones_14d"])
+            ctrk = fmt_int(ctrk_val)
             loc_val = r.get("loc_additions", 0)
             loc = fmt_int(loc_val)
             tok = fmt_tokens(loc_val)
+
+            prev = base_repos.get(r["repo"])
+            is_new_repo = bool(base_date and created_date and created_date > base_date)
+            prev_rank = None if is_new_repo else prev_ranks.get(r["repo"])
+            rank_cell = _format_rank_cell(idx, prev_rank) if base_repos else str(idx)
+            dl_delta = _format_delta(
+                r["release_downloads"], prev["release_downloads"] if prev else None
+            )
+            cl_delta = _format_delta(
+                ctrk_val, prev["clones_tracked"] if prev else None
+            )
+
             lines.append(
-                f"| [{short_name}]({url}) | {created_date} | {fmt_int(r['release_downloads'])} | {c14} / {ctrk} | {loc} | {tok} |"
+                f"| {rank_cell} | [{short_name}]({url}) | {created_date} "
+                f"| {fmt_int(r['release_downloads'])}{dl_delta} "
+                f"| {c14} / {ctrk}{cl_delta} | {loc} | {tok} |"
             )
 
     if project_repos and top_n > 0:
-        append_project_table("Top Public Projects", project_repos[:top_n])
+        append_project_table("Top Public Projects", project_repos[:top_n], prev_dl_ranks)
 
-    by_clones = sorted(
-        project_repos,
-        key=lambda r: (
-            -r.get("clones_tracked", r["clones_14d"]),
-            -r["release_downloads"],
-            -r.get("views_tracked", r["views_14d"]),
-            -r["stars"],
-            r["repo"].lower(),
-        ),
-    )
+    by_clones = sorted(project_repos, key=clones_sort_key)
 
     if by_clones and new_top > 0:
-        append_project_table("Top Public Projects (by Clones)", by_clones[:new_top])
+        append_project_table(
+            "Top Public Projects (by Clones)", by_clones[:new_top], prev_clones_ranks
+        )
 
     if chart_src:
         lines.extend(
@@ -328,12 +399,18 @@ def main() -> None:
             print("No traffic data in DB; chart skipped.", file=sys.stderr)
             chart_src = None
 
+    baseline_db = (args.out_dir / args.db_name) if args.dry_run else db_path
+    baseline = stats_mod.load_weekly_baseline(
+        baseline_db, snapshot["captured_at"], days=7
+    )
+
     new_block = render_stats_block(
         snapshot,
         top_n=args.top,
         new_top=args.new_top,
         exclude_repos=set(args.exclude),
         chart_src=chart_src,
+        baseline=baseline,
     )
 
     original = args.readme.read_text(encoding="utf-8")

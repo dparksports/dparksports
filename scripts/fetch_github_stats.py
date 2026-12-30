@@ -926,6 +926,86 @@ def load_previous_loc(db_path: Path) -> dict[str, int]:
         conn.close()
 
 
+def load_weekly_baseline(
+    db_path: Path,
+    captured_at: str,
+    *,
+    days: int = 7,
+) -> dict[str, Any]:
+    """Return per-repo baseline metrics from ~`days` ago for rank/delta comparison."""
+    if not db_path.exists():
+        return {"baseline_date": None, "repos": {}}
+
+    cur_dt = datetime.datetime.fromisoformat(captured_at.replace("Z", "+00:00"))
+    target_dt = cur_dt - datetime.timedelta(days=days)
+    target_ts = target_dt.strftime("%Y-%m-%dT%H:%M:%SZ")
+    target_date = target_dt.strftime("%Y-%m-%d")
+
+    conn = sqlite3.connect(db_path)
+    try:
+        snap_rows = conn.execute(
+            """
+            SELECT rs.repo, rs.release_downloads, rs.stars
+            FROM repo_snapshots rs
+            INNER JOIN (
+                SELECT repo, MAX(captured_at) AS max_ts
+                FROM repo_snapshots
+                WHERE captured_at <= ? AND visibility = 'public'
+                GROUP BY repo
+            ) latest ON rs.repo = latest.repo AND rs.captured_at = latest.max_ts
+            """,
+            (target_ts,),
+        ).fetchall()
+
+        clones_rows = conn.execute(
+            """
+            SELECT repo, COALESCE(SUM(count), 0)
+            FROM daily_clones
+            WHERE date <= ? AND repo NOT LIKE 'private/%'
+            GROUP BY repo
+            """,
+            (target_date,),
+        ).fetchall()
+
+        views_rows = conn.execute(
+            """
+            SELECT repo, COALESCE(SUM(count), 0)
+            FROM daily_views
+            WHERE date <= ? AND repo NOT LIKE 'private/%'
+            GROUP BY repo
+            """,
+            (target_date,),
+        ).fetchall()
+    finally:
+        conn.close()
+
+    repos_out: dict[str, dict[str, int]] = {}
+    for repo, downloads, stars in snap_rows:
+        repos_out[repo] = {
+            "release_downloads": int(downloads or 0),
+            "stars": int(stars or 0),
+            "clones_tracked": 0,
+            "views_tracked": 0,
+        }
+    for repo, clones in clones_rows:
+        entry = repos_out.setdefault(
+            repo,
+            {"release_downloads": 0, "stars": 0, "clones_tracked": 0, "views_tracked": 0},
+        )
+        entry["clones_tracked"] = int(clones or 0)
+    for repo, views in views_rows:
+        entry = repos_out.setdefault(
+            repo,
+            {"release_downloads": 0, "stars": 0, "clones_tracked": 0, "views_tracked": 0},
+        )
+        entry["views_tracked"] = int(views or 0)
+
+    return {
+        "baseline_date": target_date if repos_out else None,
+        "repos": repos_out,
+    }
+
+
 def load_tracked_traffic(
     db_path: Path, allowed_repos: set[str] | None = None
 ) -> dict[str, Any]:
