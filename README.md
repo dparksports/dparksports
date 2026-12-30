@@ -1,7 +1,3 @@
-<p align="center">
-  <img src="stats/profile_hero.svg" alt="Dan Park — Building deterministic reasoning substrates for neural networks" width="100%">
-</p>
-
 # Dan Park
 
 Building deterministic reasoning substrates for neural networks <br>
