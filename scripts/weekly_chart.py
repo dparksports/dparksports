@@ -16,19 +16,28 @@ import sqlite3
 from pathlib import Path
 from typing import Any
 
-CLONES_COLOR = "#2f81f7"     # GitHub blue
-DOWNLOADS_COLOR = "#2da44e"  # GitHub green
+CLONES_COLOR = "#3D434E"     # Icon charcoal-slate
+DOWNLOADS_COLOR = "#FF5A43"  # Icon coral-red bookmark
 
 STYLE = """<style>
-  text { fill: #57606a; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif; }
-  .title { fill: #24292f; }
-  .grid { stroke: #d8dee4; stroke-width: 1; }
-  @media (prefers-color-scheme: dark) {
-    text { fill: #8b949e; }
-    .title { fill: #e6edf3; }
-    .grid { stroke: #30363d; }
-  }
+  text { fill: #7A7872; font-family: -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif; }
+  .title { fill: #2F333B; }
+  .grid { stroke: #D8D5CE; stroke-width: 1; }
 </style>"""
+
+THEME_DEFS = """<defs>
+  <linearGradient id="slateBg" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#616571"/>
+    <stop offset="100%" stop-color="#2B2F37"/>
+  </linearGradient>
+  <linearGradient id="bookmarkGrad" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0%" stop-color="#FF5E47"/>
+    <stop offset="100%" stop-color="#FF4C36"/>
+  </linearGradient>
+  <filter id="paperShadow" x="-4%" y="-6%" width="108%" height="116%">
+    <feDropShadow dx="0" dy="6" stdDeviation="7" flood-color="#000000" flood-opacity="0.32"/>
+  </filter>
+</defs>"""
 
 
 def _week_start(day: dt.date) -> dt.date:
@@ -173,9 +182,10 @@ def generate_chart(db_path: Path, out_path: Path, weeks: int = 12) -> Path | Non
     if not series:
         return None
 
-    width, height = 780.0, 270.0
-    left, right, gap = 46.0, 16.0, 30.0
-    plot_top, plot_bottom = 64.0, 222.0
+    width, height = 780.0, 294.0
+    pad_x, pad_y = 18.0, 14.0
+    left, right, gap = 64.0, 38.0, 36.0
+    plot_top, plot_bottom = 86.0, 236.0
     panel_w = (width - left - right - gap) / 2
     p1_x0, p1_x1 = left, left + panel_w
     p2_x0, p2_x1 = left + panel_w + gap, width - right
@@ -207,8 +217,22 @@ def generate_chart(db_path: Path, out_path: Path, weeks: int = 12) -> Path | Non
 
     partial_footnote = (
         '<text font-size="8" x="%.0f" y="%.0f">* partial weeks at tracking boundaries · '
-        "totals include all tracked repos</text>" % (left, height - 6)
+        "totals include all tracked repos</text>" % (left, height - 26)
     )
+
+    card_w = width - 2 * pad_x
+    card_h = height - 2 * pad_y
+    ribbon_x = width - pad_x - 36.0
+    ribbon_y = pad_y
+    frame_and_paper = [
+        f'<rect x="1" y="1" width="{width - 2:.0f}" height="{height - 2:.0f}" rx="18" '
+        f'fill="url(#slateBg)" stroke="#8A8E99" stroke-opacity="0.45" stroke-width="1.5"/>',
+        f'<rect x="{pad_x:.0f}" y="{pad_y:.0f}" width="{card_w:.0f}" height="{card_h:.0f}" '
+        f'rx="12" fill="#FCFBF7" filter="url(#paperShadow)"/>',
+        f'<path d="M {ribbon_x:.0f} {ribbon_y:.0f} H {ribbon_x + 18:.0f} V {ribbon_y + 28:.0f} '
+        f'L {ribbon_x + 9:.0f} {ribbon_y + 21:.0f} L {ribbon_x:.0f} {ribbon_y + 28:.0f} Z" '
+        f'fill="url(#bookmarkGrad)"/>',
+    ]
 
     svg = "\n".join(
         [
@@ -217,10 +241,12 @@ def generate_chart(db_path: Path, out_path: Path, weeks: int = 12) -> Path | Non
             '<title id="chartTitle">Weekly clones and release downloads</title>',
             '<desc id="chartDesc">Bar charts of weekly git clones and cumulative release downloads '
             "across tracked repositories, aggregated Monday-start ISO weeks.</desc>",
+            THEME_DEFS,
             STYLE,
-            f'<text class="title" x="{left:.0f}" y="24" font-size="13" '
+            *frame_and_paper,
+            f'<text class="title" x="{left:.0f}" y="42" font-size="13" '
             f'font-weight="600">Weekly clones &amp; downloads</text>',
-            f'<text x="{width - right:.0f}" y="24" font-size="9" text-anchor="end">'
+            f'<text x="{ribbon_x - 10:.0f}" y="42" font-size="9" text-anchor="end">'
             f"as of {last_day.isoformat()} · tracked since {first_day.isoformat()}</text>",
             *parts,
             partial_footnote,

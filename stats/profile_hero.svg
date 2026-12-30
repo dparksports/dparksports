@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="320" viewBox="0 0 1200 320" font-family="-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Helvetica,Arial,sans-serif">
+  <defs>
+    <linearGradient id="slateBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#616571"/>
+      <stop offset="100%" stop-color="#2B2F37"/>
+    </linearGradient>
+    <linearGradient id="bookmarkGrad" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#FF5E47"/>
+      <stop offset="100%" stop-color="#FF4C36"/>
+    </linearGradient>
+    <filter id="paperShadow" x="-4%" y="-8%" width="108%" height="120%">
+      <feDropShadow dx="0" dy="10" stdDeviation="12" flood-color="#000000" flood-opacity="0.35"/>
+    </filter>
+  </defs>
+
+  <!-- Outer slate squircle background -->
+  <rect x="2" y="2" width="1196" height="316" rx="28" fill="url(#slateBg)" stroke="#8A8E99" stroke-opacity="0.45" stroke-width="2"/>
+
+  <!-- Warm paper card -->
+  <rect x="34" y="28" width="1132" height="264" rx="18" fill="#FCFBF7" filter="url(#paperShadow)"/>
+
+  <!-- Coral bookmark ribbon -->
+  <path d="M 1038 28 H 1106 V 134 L 1072 108 L 1038 134 Z" fill="url(#bookmarkGrad)"/>
+
+  <!-- Typography -->
+  <text x="84" y="106" font-size="48" font-weight="700" fill="#2F333B" letter-spacing="-1">Dan Park</text>
+  <text x="84" y="148" font-size="20" font-weight="500" fill="#5C5A54">Building deterministic reasoning substrates for neural networks</text>
+
+  <!-- Subtle stone-gray accent lines inspired by the icon's paper lines -->
+  <rect x="84" y="176" width="520" height="8" rx="4" fill="#D8D5CE"/>
+  <rect x="84" y="196" width="380" height="8" rx="4" fill="#E6E3DC"/>
+
+  <!-- Pills -->
+  <g font-size="14" font-weight="600">
+    <rect x="84" y="226" width="206" height="34" rx="17" fill="#2F333B"/>
+    <text x="187" y="248" text-anchor="middle" fill="#FCFBF7">Founder @ magicpoint.ai</text>
+
+    <rect x="304" y="226" width="268" height="34" rx="17" fill="#F2EFE8" stroke="#D8D5CE"/>
+    <text x="438" y="248" text-anchor="middle" fill="#2F333B">Holographic Language Framework</text>
+
+    <rect x="586" y="226" width="124" height="34" rx="17" fill="#FFF0ED" stroke="#FF5A43" stroke-opacity="0.35"/>
+    <text x="648" y="248" text-anchor="middle" fill="#E0432D">California</text>
+  </g>
+</svg>
