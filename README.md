@@ -37,24 +37,24 @@ The framework replaces this with:
 
 | All Repos | Release Downloads | Clones (14d / Tracked) | Commits | Cumulative LOC |
 |---:|---:|---:|---:|---:|
-| 84 | 1,250 | 4,387 / 6,441 | 3,362 | 9,595,437 |
+| 84 | 1,256 | 4,465 / 6,520 | 3,365 | 8,349,210 |
 
 ### Top Public Projects
 
 | # | Repository | Created | Downloads | Clones (14d / Tracked) | LOC Added | Est. Token Burn |
 |---:|---|---|---:|---:|---:|---:|
 | 1 (—) | [SystemMonitor](https://github.com/dparksports/SystemMonitor) | 2025-12-29 | 381 | 54 / 91 (+24) | 36,638 | ~55.0M |
-| 2 (▲1) | [security-robot-mac](https://github.com/dparksports/security-robot-mac) | 2026-11-16 | 135 (+71) | 482 / 627 (+240) | 39,694 | ~59.5M |
+| 2 (▲1) | [security-robot-mac](https://github.com/dparksports/security-robot-mac) | 2026-11-16 | 135 (+71) | 482 / 627 (+240) | 39,825 | ~59.7M |
 | 3 (▲10) | [autocommand](https://github.com/dparksports/autocommand) | 2026-05-02 | 126 (+126) | 302 / 490 (+15) | 346,488 | ~519.7M |
-| 4 (NEW) | [zcode-mac](https://github.com/dparksports/zcode-mac) | 2026-12-26 | 119 (+119) | 520 / 520 (+520) | 4,680,318 | ~7.0B |
-| 5 (▲7) | [mac-copy](https://github.com/dparksports/mac-copy) | 2026-12-10 | 93 (+93) | 377 / 510 (+17) | 16,809 | ~25.2M |
-| 6 (▼2) | [emoji-wifi](https://github.com/dparksports/emoji-wifi) | 2025-12-03 | 85 (+22) | 203 / 332 (+42) | 39,143 | ~58.7M |
+| 4 (NEW) | [zcode-mac](https://github.com/dparksports/zcode-mac) | 2026-12-26 | 121 (+121) | 585 / 585 (+585) | 3,410,514 | ~5.1B |
+| 5 (▲7) | [mac-copy](https://github.com/dparksports/mac-copy) | 2026-12-10 | 97 (+97) | 377 / 510 (+17) | 24,347 | ~36.5M |
+| 6 (▼2) | [emoji-wifi](https://github.com/dparksports/emoji-wifi) | 2025-12-03 | 85 (+22) | 203 / 332 (+42) | 40,994 | ~61.5M |
 | 7 (▼2) | [turboscribe](https://github.com/dparksports/turboscribe) | 2026-02-08 | 60 (+1) | 141 / 187 (+10) | 22,993 | ~34.5M |
 | 8 (▼6) | [zai-chat-recovery](https://github.com/dparksports/zai-chat-recovery) | 2026-10-17 | 56 | 171 / 413 (+143) | 58,536 | ~87.8M |
 | 9 (▼3) | [shields-up](https://github.com/dparksports/shields-up) | 2026-10-11 | 36 | 28 / 104 (+5) | 28,267 | ~42.4M |
-| 10 (▲18) | [zcode-migrate](https://github.com/dparksports/zcode-migrate) | 2026-12-25 | 32 (+32) | 87 / 87 (+50) | 19,121 | ~28.7M |
+| 10 (▲18) | [zcode-migrate](https://github.com/dparksports/zcode-migrate) | 2026-12-25 | 32 (+32) | 88 / 88 (+51) | 19,121 | ~28.7M |
 | 11 (▼4) | [autocommand-forge](https://github.com/dparksports/autocommand-forge) | 2026-11-01 | 32 | 42 / 47 (+4) | 24,167 | ~36.3M |
-| 12 (▼2) | [fastmark](https://github.com/dparksports/fastmark) | 2026-10-21 | 28 (+23) | 270 / 318 (+233) | 22,812 | ~34.2M |
+| 12 (▼2) | [fastmark](https://github.com/dparksports/fastmark) | 2026-10-21 | 28 (+23) | 270 / 318 (+233) | 23,485 | ~35.2M |
 | 13 (▲36) | [SecureFileMonitor](https://github.com/dparksports/SecureFileMonitor) | 2026-01-09 | 11 (+11) | 28 / 30 (+26) | 10,218 | ~15.3M |
 | 14 (▲22) | [cove](https://github.com/dparksports/cove) | 2026-12-13 | 9 (+9) | 74 / 94 (+72) | 16,652 | ~25.0M |
 | 15 (▲27) | [windows-robot](https://github.com/dparksports/windows-robot) | 2026-11-11 | 9 (+9) | 12 / 18 (+10) | 16,714 | ~25.1M |
@@ -63,17 +63,17 @@ The framework replaces this with:
 
 | # | Repository | Created | Downloads | Clones (14d / Tracked) | LOC Added | Est. Token Burn |
 |---:|---|---|---:|---:|---:|---:|
-| 1 (▲2) | [security-robot-mac](https://github.com/dparksports/security-robot-mac) | 2026-11-16 | 135 (+71) | 482 / 627 (+240) | 39,694 | ~59.5M |
-| 2 (NEW) | [zcode-mac](https://github.com/dparksports/zcode-mac) | 2026-12-26 | 119 (+119) | 520 / 520 (+520) | 4,680,318 | ~7.0B |
-| 3 (▼2) | [mac-copy](https://github.com/dparksports/mac-copy) | 2026-12-10 | 93 (+93) | 377 / 510 (+17) | 16,809 | ~25.2M |
+| 1 (▲2) | [security-robot-mac](https://github.com/dparksports/security-robot-mac) | 2026-11-16 | 135 (+71) | 482 / 627 (+240) | 39,825 | ~59.7M |
+| 2 (NEW) | [zcode-mac](https://github.com/dparksports/zcode-mac) | 2026-12-26 | 121 (+121) | 585 / 585 (+585) | 3,410,514 | ~5.1B |
+| 3 (▼2) | [mac-copy](https://github.com/dparksports/mac-copy) | 2026-12-10 | 97 (+97) | 377 / 510 (+17) | 24,347 | ~36.5M |
 | 4 (▼2) | [autocommand](https://github.com/dparksports/autocommand) | 2026-05-02 | 126 (+126) | 302 / 490 (+15) | 346,488 | ~519.7M |
 | 5 (—) | [zai-chat-recovery](https://github.com/dparksports/zai-chat-recovery) | 2026-10-17 | 56 | 171 / 413 (+143) | 58,536 | ~87.8M |
-| 6 (▼2) | [emoji-wifi](https://github.com/dparksports/emoji-wifi) | 2025-12-03 | 85 (+22) | 203 / 332 (+42) | 39,143 | ~58.7M |
-| 7 (▲2) | [fastmark](https://github.com/dparksports/fastmark) | 2026-10-21 | 28 (+23) | 270 / 318 (+233) | 22,812 | ~34.2M |
-| 8 (▲12) | [thunder-copy](https://github.com/dparksports/thunder-copy) | 2026-12-25 | 2 (+2) | 188 / 188 (+142) | 10,126 | ~15.2M |
+| 6 (▼2) | [emoji-wifi](https://github.com/dparksports/emoji-wifi) | 2025-12-03 | 85 (+22) | 203 / 332 (+42) | 40,994 | ~61.5M |
+| 7 (▲2) | [fastmark](https://github.com/dparksports/fastmark) | 2026-10-21 | 28 (+23) | 270 / 318 (+233) | 23,485 | ~35.2M |
+| 8 (▲12) | [thunder-copy](https://github.com/dparksports/thunder-copy) | 2026-12-25 | 2 (+2) | 191 / 191 (+145) | 10,126 | ~15.2M |
 | 9 (▼3) | [turboscribe](https://github.com/dparksports/turboscribe) | 2026-02-08 | 60 (+1) | 141 / 187 (+10) | 22,993 | ~34.5M |
-| 10 (▼3) | [myfirewall-windows](https://github.com/dparksports/myfirewall-windows) | 2026-05-12 | 6 | 75 / 122 (+14) | 15,473 | ~23.2M |
-| 11 (▲42) | [aleth](https://github.com/dparksports/aleth) | 2026-12-25 | 0 | 122 / 122 (+122) | 13,237 | ~19.9M |
+| 10 (▲43) | [aleth](https://github.com/dparksports/aleth) | 2026-12-25 | 0 | 129 / 129 (+129) | 13,237 | ~19.9M |
+| 11 (▼4) | [myfirewall-windows](https://github.com/dparksports/myfirewall-windows) | 2026-05-12 | 6 | 75 / 122 (+14) | 15,473 | ~23.2M |
 | 12 (▲19) | [harnessOS](https://github.com/dparksports/harnessOS) | 2026-09-27 | 0 | 86 / 119 (+84) | 57,616 | ~86.4M |
 | 13 (▼5) | [shields-up](https://github.com/dparksports/shields-up) | 2026-10-11 | 36 | 28 / 104 (+5) | 28,267 | ~42.4M |
 | 14 (▲21) | [cove](https://github.com/dparksports/cove) | 2026-12-13 | 9 (+9) | 74 / 94 (+72) | 16,652 | ~25.0M |
