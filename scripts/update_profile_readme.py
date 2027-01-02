@@ -300,14 +300,14 @@ def main() -> None:
     parser.add_argument(
         "--top",
         type=int,
-        default=15,
-        help="Number of top public projects to display (default: 15).",
+        default=20,
+        help="Number of top public projects to display (default: 20).",
     )
     parser.add_argument(
         "--new-top",
         type=int,
-        default=15,
-        help="Number of newest public projects to display (default: 15).",
+        default=20,
+        help="Number of newest public projects to display (default: 20).",
     )
     parser.add_argument(
         "--exclude",

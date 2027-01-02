@@ -30,8 +30,8 @@ jobs:
           python3 scripts/update_profile_readme.py \
             --readme README.md \
             --out-dir stats \
-            --top 15 \
-            --new-top 15
+            --top 20 \
+            --new-top 20
 
       - name: Commit and push updated stats
         run: |
